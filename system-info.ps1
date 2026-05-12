@@ -33,7 +33,7 @@ function Get-SystemHealth {
         $disk = Get-PSDrive C -ErrorAction Stop
         $freeDisk = [math]::Round($disk.Free / 1GB, 2)
         $result += "Disk Free: $freeDisk GB"
-$result += "Disk Free Percentage: $([math]::Round(($disk.Free / $disk.Used) * 100, 2)) %"
+        $result += "Disk Free Percentage: $([math]::Round(($disk.Free / ($disk.Used + $disk.Free)) * 100, 2)) %"
     }
     catch {
         $result += "Disk check failed for $serverName"
